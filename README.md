@@ -30,7 +30,7 @@ Listen exercises use bundled local PCM WAV files. Users can hear the Chanka Quec
 
 ### Varied practice
 
-Lessons mix activities such as choosing the Quechua word, listening and choosing, and choosing the correct English meaning. Incorrect and correct answers receive clear, short feedback.
+Lessons mix activities such as choosing the Quechua word, listening and choosing, and choosing the correct English meaning.
 
 ### Word Search
 
