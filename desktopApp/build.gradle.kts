@@ -7,6 +7,30 @@ val localProperties = Properties().apply {
 }
 val supabaseUrl = localProperties.getProperty("SUPABASE_URL", "")
 val supabasePublishableKey = localProperties.getProperty("SUPABASE_PUBLISHABLE_KEY", "")
+val generatedSupabaseResources = layout.buildDirectory.dir("generated/supabase-resources")
+val generateSupabaseConfig by tasks.registering {
+    val outputFile = generatedSupabaseResources.map { it.file("quechuabites.properties") }
+    inputs.property("supabaseUrl", supabaseUrl)
+    inputs.property("supabasePublishableKey", supabasePublishableKey)
+    outputs.file(outputFile)
+    doLast {
+        require(supabaseUrl.isNotBlank() && supabasePublishableKey.isNotBlank()) {
+            "SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY must be configured before packaging Desktop."
+        }
+        Properties().apply {
+            setProperty("url", supabaseUrl)
+            setProperty("publishableKey", supabasePublishableKey)
+        }.store(outputFile.get().asFile.outputStream(), "Generated during build")
+    }
+}
+
+sourceSets.named("main") {
+    resources.srcDir(generatedSupabaseResources)
+}
+
+tasks.named("processResources") {
+    dependsOn(generateSupabaseConfig)
+}
 
 plugins {
     alias(libs.plugins.kotlinJvm)
@@ -34,7 +58,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Rpm)
             packageName = "quechuabites"
-            packageVersion = "1.0.2"
+            packageVersion = "1.0.3"
             windows {
                 menu = true
                 menuGroup = "QuechuaBites"
