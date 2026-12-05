@@ -31,7 +31,7 @@ dependencies {
 }
 
 android {
-    namespace = "org.example.project"
+    namespace = "com.darleneatuncar.quechuabites"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {

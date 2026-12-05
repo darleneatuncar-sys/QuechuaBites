@@ -71,6 +71,8 @@ class QuechuaBitesAuth private constructor(private val credentials: SupabaseCred
 
     suspend fun signOut() = client.auth.signOut()
 
+    fun currentUserId(): String? = client.auth.currentUserOrNull()?.id
+
     suspend fun syncProfile(profile: UserProfile) {
         val userId = client.auth.currentUserOrNull()?.id ?: return
         client.postgrest.from("profiles").upsert(

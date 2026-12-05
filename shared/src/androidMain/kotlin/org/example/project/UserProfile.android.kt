@@ -53,19 +53,35 @@ private class AndroidUserProfileStore(context: Context) : UserProfileStore {
             .apply()
     }
 
-    override fun loadWordSearchProgress(): WordSearchProgress = WordSearchProgress(
-        puzzleNumber = preferences.getInt("word_search_puzzle_number", 0),
-        foundWords = preferences.getStringSet("word_search_found_words", emptySet()).orEmpty(),
+    override fun loadWordSearchProgress(ownerId: String): WordSearchProgress = WordSearchProgress(
+        puzzleNumber = preferences.getInt(wordSearchKey(ownerId, "puzzle_number"), 0),
+        foundWords = preferences.getStringSet(wordSearchKey(ownerId, "found_words"), emptySet()).orEmpty(),
     )
 
-    override fun saveWordSearchProgress(progress: WordSearchProgress) {
+    override fun saveWordSearchProgress(ownerId: String, progress: WordSearchProgress) {
         preferences.edit()
-            .putInt("word_search_puzzle_number", progress.puzzleNumber)
-            .putStringSet("word_search_found_words", progress.foundWords)
+            .putInt(wordSearchKey(ownerId, "puzzle_number"), progress.puzzleNumber)
+            .putStringSet(wordSearchKey(ownerId, "found_words"), progress.foundWords)
+            .apply()
+    }
+
+    override fun clearSession() {
+        preferences.edit()
+            .remove("name")
+            .remove("purpose")
+            .remove("level")
+            .remove("minutes")
+            .remove("last_email")
+            .remove("category_index")
+            .remove("lesson_index")
+            .remove("last_lesson_day")
+            .remove("completed_category_title")
             .apply()
     }
 
     override fun clear() {
         preferences.edit().clear().apply()
     }
+
+    private fun wordSearchKey(ownerId: String, field: String) = "word_search_${ownerId}_$field"
 }

@@ -45,20 +45,27 @@ private class JvmUserProfileStore : UserProfileStore {
         preferences.put("completed_category_title", progress.completedCategoryTitle ?: "")
     }
 
-    override fun loadWordSearchProgress(): WordSearchProgress = WordSearchProgress(
-        puzzleNumber = preferences.getInt("word_search_puzzle_number", 0),
-        foundWords = preferences.get("word_search_found_words", "")
+    override fun loadWordSearchProgress(ownerId: String): WordSearchProgress = WordSearchProgress(
+        puzzleNumber = preferences.getInt(wordSearchKey(ownerId, "puzzle_number"), 0),
+        foundWords = preferences.get(wordSearchKey(ownerId, "found_words"), "")
             .split('\n')
             .filter { it.isNotBlank() }
             .toSet(),
     )
 
-    override fun saveWordSearchProgress(progress: WordSearchProgress) {
-        preferences.putInt("word_search_puzzle_number", progress.puzzleNumber)
-        preferences.put("word_search_found_words", progress.foundWords.joinToString("\n"))
+    override fun saveWordSearchProgress(ownerId: String, progress: WordSearchProgress) {
+        preferences.putInt(wordSearchKey(ownerId, "puzzle_number"), progress.puzzleNumber)
+        preferences.put(wordSearchKey(ownerId, "found_words"), progress.foundWords.joinToString("\n"))
+    }
+
+    override fun clearSession() {
+        listOf("name", "purpose", "level", "minutes", "last_email", "category_index", "lesson_index", "last_lesson_day", "completed_category_title")
+            .forEach(preferences::remove)
     }
 
     override fun clear() {
         preferences.clear()
     }
+
+    private fun wordSearchKey(ownerId: String, field: String) = "word_search_${ownerId}_$field"
 }

@@ -33,8 +33,9 @@ interface UserProfileStore {
     fun saveLastEmail(email: String)
     fun loadProgress(): LearningProgress
     fun saveProgress(progress: LearningProgress)
-    fun loadWordSearchProgress(): WordSearchProgress
-    fun saveWordSearchProgress(progress: WordSearchProgress)
+    fun loadWordSearchProgress(ownerId: String): WordSearchProgress
+    fun saveWordSearchProgress(ownerId: String, progress: WordSearchProgress)
+    fun clearSession()
     fun clear()
 }
 

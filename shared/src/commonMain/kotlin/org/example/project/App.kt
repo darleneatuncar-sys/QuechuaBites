@@ -68,6 +68,7 @@ fun App() {
                 val useDesktopLayout = maxWidth >= 720.dp
                 val lessonProgress = replayCategoryIndex?.let { LearningProgress(categoryIndex = it) } ?: progress
                 val isReplay = replayCategoryIndex != null
+                val wordSearchOwnerId = auth?.currentUserId() ?: profileStore.loadLastEmail().ifBlank { profile?.name ?: "local" }
                 if (learningScreen == LearningScreen.Account) {
                     AccountScreen(
                         useDesktopLayout = useDesktopLayout,
@@ -108,6 +109,17 @@ fun App() {
                                 learningScreen = LearningScreen.Home
                             }
                         },
+                        onSignOut = {
+                            appScope.launch {
+                                runCatching { auth?.signOut() }
+                                profileStore.clearSession()
+                                profile = null
+                                pendingProfile = null
+                                progress = LearningProgress()
+                                accountNotice = null
+                                learningScreen = LearningScreen.Account
+                            }
+                        },
                     )
                 } else if (profile == null) {
                     Onboarding(
@@ -122,6 +134,7 @@ fun App() {
                     WordSearchGame(
                         useDesktopLayout = useDesktopLayout,
                         profileStore = profileStore,
+                        ownerId = wordSearchOwnerId,
                         onBackToHome = { learningScreen = LearningScreen.Home },
                     )
                 } else if (learningScreen == LearningScreen.Home) {
@@ -202,12 +215,14 @@ private fun AccountScreen(
     onRememberEmail: (String) -> Unit,
     onAccountCreated: (UserProfile) -> Unit,
     onSignedIn: (UserProfile?) -> Unit,
+    onSignOut: () -> Unit,
 ) {
     if (activeProfile != null) {
         AccountProfileScreen(
             profile = activeProfile,
             useDesktopLayout = useDesktopLayout,
             onBack = onBack,
+            onSignOut = onSignOut,
         )
         return
     }
@@ -375,14 +390,19 @@ private fun AccountProfileScreen(
     profile: UserProfile,
     useDesktopLayout: Boolean,
     onBack: () -> Unit,
+    onSignOut: () -> Unit,
 ) {
     Column(
-        modifier = Modifier.safeContentPadding().fillMaxSize().padding(
-            horizontal = if (useDesktopLayout) 70.dp else 20.dp,
-            vertical = if (useDesktopLayout) 42.dp else 24.dp,
-        ),
+        modifier = Modifier
+            .safeContentPadding()
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(
+                horizontal = if (useDesktopLayout) 70.dp else 20.dp,
+                vertical = if (useDesktopLayout) 42.dp else 24.dp,
+            ),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = if (useDesktopLayout) Arrangement.Center else Arrangement.Top,
     ) {
         Card(
             modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth(),
@@ -411,6 +431,7 @@ private fun AccountProfileScreen(
                     }
                 }
                 Button(onClick = onBack, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) { Text("Back to learning path") }
+                OutlinedButton(onClick = onSignOut, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) { Text("Sign out") }
             }
         }
     }
@@ -1650,8 +1671,13 @@ private fun wordSearchPuzzle(words: List<VocabularyWord>, puzzleNumber: Int): Wo
 }
 
 @Composable
-private fun WordSearchGame(useDesktopLayout: Boolean, profileStore: UserProfileStore, onBackToHome: () -> Unit) {
-    val savedWordSearchProgress = remember { profileStore.loadWordSearchProgress() }
+private fun WordSearchGame(
+    useDesktopLayout: Boolean,
+    profileStore: UserProfileStore,
+    ownerId: String,
+    onBackToHome: () -> Unit,
+) {
+    val savedWordSearchProgress = remember(ownerId) { profileStore.loadWordSearchProgress(ownerId) }
     var puzzleNumber by remember { mutableStateOf(savedWordSearchProgress.puzzleNumber) }
     val puzzleWords = remember(puzzleNumber) { wordSearchWords(puzzleNumber) }
     val puzzle = remember(puzzleNumber) { wordSearchPuzzle(puzzleWords, puzzleNumber) }
@@ -1697,7 +1723,7 @@ private fun WordSearchGame(useDesktopLayout: Boolean, profileStore: UserProfileS
             found != null && found.quechua !in foundWords -> {
                 val updatedFoundWords = foundWords + found.quechua
                 foundWords = updatedFoundWords
-                profileStore.saveWordSearchProgress(WordSearchProgress(puzzleNumber, updatedFoundWords))
+                profileStore.saveWordSearchProgress(ownerId, WordSearchProgress(puzzleNumber, updatedFoundWords))
                 selectedCells = emptyList()
                 feedback = "Found! ${found.quechua} means ${found.english}."
                 if (foundWords.size + 1 == puzzleWords.size) correctSoundPlayer.play()
@@ -1882,7 +1908,7 @@ private fun WordSearchGame(useDesktopLayout: Boolean, profileStore: UserProfileS
                         Button(
                             onClick = {
                                 val nextPuzzleNumber = puzzleNumber + 1
-                                profileStore.saveWordSearchProgress(WordSearchProgress(puzzleNumber = nextPuzzleNumber))
+                                profileStore.saveWordSearchProgress(ownerId, WordSearchProgress(puzzleNumber = nextPuzzleNumber))
                                 puzzleNumber = nextPuzzleNumber
                             },
                             modifier = Modifier.fillMaxWidth(if (useDesktopLayout) 0.78f else 0.90f),

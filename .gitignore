@@ -10,6 +10,7 @@ key.properties
 *.jks
 *.keystore
 /Audios/
+/androidApp/release/
 .idea
 .DS_Store
 captures
