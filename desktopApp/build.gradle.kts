@@ -34,7 +34,12 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Rpm)
             packageName = "quechuabites"
-            packageVersion = "1.0.0"
+            packageVersion = "1.0.1"
+            windows {
+                menu = true
+                menuGroup = "QuechuaBites"
+                shortcut = true
+            }
         }
     }
 }
