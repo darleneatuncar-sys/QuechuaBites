@@ -45,6 +45,19 @@ private class JvmUserProfileStore : UserProfileStore {
         preferences.put("completed_category_title", progress.completedCategoryTitle ?: "")
     }
 
+    override fun loadWordSearchProgress(): WordSearchProgress = WordSearchProgress(
+        puzzleNumber = preferences.getInt("word_search_puzzle_number", 0),
+        foundWords = preferences.get("word_search_found_words", "")
+            .split('\n')
+            .filter { it.isNotBlank() }
+            .toSet(),
+    )
+
+    override fun saveWordSearchProgress(progress: WordSearchProgress) {
+        preferences.putInt("word_search_puzzle_number", progress.puzzleNumber)
+        preferences.put("word_search_found_words", progress.foundWords.joinToString("\n"))
+    }
+
     override fun clear() {
         preferences.clear()
     }

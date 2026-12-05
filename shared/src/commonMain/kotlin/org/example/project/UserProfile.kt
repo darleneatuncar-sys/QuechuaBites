@@ -9,6 +9,11 @@ data class UserProfile(
     val dailyMinutes: Int = 10,
 )
 
+data class WordSearchProgress(
+    val puzzleNumber: Int = 0,
+    val foundWords: Set<String> = emptySet(),
+)
+
 fun UserProfile.withGeneratedName(email: String): UserProfile {
     val localPart = email.substringBefore('@').trim()
         .replace('.', ' ')
@@ -28,6 +33,8 @@ interface UserProfileStore {
     fun saveLastEmail(email: String)
     fun loadProgress(): LearningProgress
     fun saveProgress(progress: LearningProgress)
+    fun loadWordSearchProgress(): WordSearchProgress
+    fun saveWordSearchProgress(progress: WordSearchProgress)
     fun clear()
 }
 

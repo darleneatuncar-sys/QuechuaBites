@@ -121,6 +121,7 @@ fun App() {
                 } else if (learningScreen == LearningScreen.WordSearch) {
                     WordSearchGame(
                         useDesktopLayout = useDesktopLayout,
+                        profileStore = profileStore,
                         onBackToHome = { learningScreen = LearningScreen.Home },
                     )
                 } else if (learningScreen == LearningScreen.Home) {
@@ -1649,13 +1650,16 @@ private fun wordSearchPuzzle(words: List<VocabularyWord>, puzzleNumber: Int): Wo
 }
 
 @Composable
-private fun WordSearchGame(useDesktopLayout: Boolean, onBackToHome: () -> Unit) {
-    var puzzleNumber by remember { mutableStateOf(0) }
+private fun WordSearchGame(useDesktopLayout: Boolean, profileStore: UserProfileStore, onBackToHome: () -> Unit) {
+    val savedWordSearchProgress = remember { profileStore.loadWordSearchProgress() }
+    var puzzleNumber by remember { mutableStateOf(savedWordSearchProgress.puzzleNumber) }
     val puzzleWords = remember(puzzleNumber) { wordSearchWords(puzzleNumber) }
     val puzzle = remember(puzzleNumber) { wordSearchPuzzle(puzzleWords, puzzleNumber) }
     val grid = puzzle.grid
     var selectedCells by remember(puzzleNumber) { mutableStateOf(emptyList<Int>()) }
-    var foundWords by remember(puzzleNumber) { mutableStateOf(emptySet<String>()) }
+    var foundWords by remember(puzzleNumber) {
+        mutableStateOf(if (puzzleNumber == savedWordSearchProgress.puzzleNumber) savedWordSearchProgress.foundWords else emptySet())
+    }
     var feedback by remember(puzzleNumber) { mutableStateOf("Select connected letters from left to right to trace a word.") }
     val correctSoundPlayer = rememberCorrectSoundPlayer()
     val targets = buildMap<String, VocabularyWord> {
@@ -1691,7 +1695,9 @@ private fun WordSearchGame(useDesktopLayout: Boolean, onBackToHome: () -> Unit) 
         val found = targets[selectedText]
         when {
             found != null && found.quechua !in foundWords -> {
-                foundWords = foundWords + found.quechua
+                val updatedFoundWords = foundWords + found.quechua
+                foundWords = updatedFoundWords
+                profileStore.saveWordSearchProgress(WordSearchProgress(puzzleNumber, updatedFoundWords))
                 selectedCells = emptyList()
                 feedback = "Found! ${found.quechua} means ${found.english}."
                 if (foundWords.size + 1 == puzzleWords.size) correctSoundPlayer.play()
@@ -1874,7 +1880,11 @@ private fun WordSearchGame(useDesktopLayout: Boolean, onBackToHome: () -> Unit) 
                     Spacer(Modifier.height(2.dp))
                     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         Button(
-                            onClick = { puzzleNumber++ },
+                            onClick = {
+                                val nextPuzzleNumber = puzzleNumber + 1
+                                profileStore.saveWordSearchProgress(WordSearchProgress(puzzleNumber = nextPuzzleNumber))
+                                puzzleNumber = nextPuzzleNumber
+                            },
                             modifier = Modifier.fillMaxWidth(if (useDesktopLayout) 0.78f else 0.90f),
                         ) { Text("Play again") }
                     }

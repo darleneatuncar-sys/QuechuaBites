@@ -53,6 +53,18 @@ private class AndroidUserProfileStore(context: Context) : UserProfileStore {
             .apply()
     }
 
+    override fun loadWordSearchProgress(): WordSearchProgress = WordSearchProgress(
+        puzzleNumber = preferences.getInt("word_search_puzzle_number", 0),
+        foundWords = preferences.getStringSet("word_search_found_words", emptySet()).orEmpty(),
+    )
+
+    override fun saveWordSearchProgress(progress: WordSearchProgress) {
+        preferences.edit()
+            .putInt("word_search_puzzle_number", progress.puzzleNumber)
+            .putStringSet("word_search_found_words", progress.foundWords)
+            .apply()
+    }
+
     override fun clear() {
         preferences.edit().clear().apply()
     }
