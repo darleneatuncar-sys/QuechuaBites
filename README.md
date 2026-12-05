@@ -6,6 +6,14 @@ QuechuaBites is an offline-first learning app for Chanka Quechua. It combines sh
 
 Built for the Kotlin Student Coding Competition.
 
+**Current release: 1.0.2** · ✅ Android · ✅ Windows · ✅ Ubuntu/Debian · ✅ RPM Linux · ✅ macOS
+
+## 📦 Ready to try
+
+- **Android:** signed APK release, ready to install on Android devices.
+- **Desktop:** Windows MSI, Ubuntu/Debian DEB, Linux RPM and macOS DMG installers are built through GitHub Actions.
+- **Offline learning:** 46 bundled PCM WAV pronunciations work without an internet connection during lessons.
+
 ## Why QuechuaBites?
 
 Chanka Quechua is part of a living cultural heritage, but finding approachable digital learning materials can be difficult. QuechuaBites turns essential vocabulary into a clear learning path that works on Android, Windows, Linux and macOS.
@@ -34,11 +42,11 @@ Lessons mix activities such as choosing the Quechua word, listening and choosing
 
 ### Word Search
 
-The Word Search game asks users to find four Quechua words. Every board mixes positions and directions: horizontal, vertical, diagonal and backwards. A completed board shows the meanings, XP and an option to play again.
+The Word Search game asks users to find four Quechua words. Every board mixes positions and directions: horizontal, vertical, diagonal and backwards. A completed board shows the meanings, XP and an option to play again. Each account keeps its own Word Search progress on the device.
 
 ### Accounts and progress
 
-Email sign-in and progress synchronization are powered by Supabase. The app stores only the progress associated with the signed-in user; private server keys are never included in the app or this repository.
+Email sign-in and lesson-progress synchronization are powered by Supabase. Users can sign out safely and later return to the same learning path with the same account. Private server keys are never included in the app or this repository.
 
 ## 🎮 Judge walkthrough
 
@@ -47,7 +55,8 @@ Email sign-in and progress synchronization are powered by Supabase. The app stor
 3. Complete the short lesson, including a **Listen** exercise.
 4. Return to the path to see category progress and unlocked content.
 5. Open **Word Search**, find the four Quechua words in mixed directions and view the completion card.
-6. Close and reopen the app to confirm that the account and learning path are preserved.
+6. Open **Account**, sign out, then sign in with the same account to confirm that the learning path is preserved.
+7. Close and reopen Word Search to confirm that its current account keeps the found words on that device.
 
 ## 🛠️ Tech stack
 
@@ -111,6 +120,8 @@ Compose Desktop packages must be generated on the corresponding operating system
 ### GitHub installer builds
 
 The repository includes a manual GitHub Actions workflow that can build Windows, Ubuntu/Debian, RPM Linux and macOS installers on their native runners. Before running it, add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` as repository Actions secrets. Then open **Actions → Build QuechuaBites installers → Run workflow** and download the generated artifacts.
+
+The latest successful workflow produces the four desktop installers for release **1.0.2**.
 
 ## 🔒 Security
 
