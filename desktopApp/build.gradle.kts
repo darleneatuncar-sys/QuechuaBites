@@ -17,10 +17,12 @@ val generateSupabaseConfig by tasks.registering {
         require(supabaseUrl.isNotBlank() && supabasePublishableKey.isNotBlank()) {
             "SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY must be configured before packaging Desktop."
         }
+        val configFile = outputFile.get().asFile
+        configFile.parentFile.mkdirs()
         Properties().apply {
             setProperty("url", supabaseUrl)
             setProperty("publishableKey", supabasePublishableKey)
-        }.store(outputFile.get().asFile.outputStream(), "Generated during build")
+        }.store(configFile.outputStream(), "Generated during build")
     }
 }
 
