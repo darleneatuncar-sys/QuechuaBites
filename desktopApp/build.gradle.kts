@@ -1,4 +1,5 @@
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+import org.gradle.api.tasks.WriteProperties
 import java.util.Properties
 
 val localProperties = Properties().apply {
@@ -8,22 +9,10 @@ val localProperties = Properties().apply {
 val supabaseUrl = localProperties.getProperty("SUPABASE_URL", "")
 val supabasePublishableKey = localProperties.getProperty("SUPABASE_PUBLISHABLE_KEY", "")
 val generatedSupabaseResources = layout.buildDirectory.dir("generated/supabase-resources")
-val generateSupabaseConfig by tasks.registering {
-    val outputFile = generatedSupabaseResources.map { it.file("quechuabites.properties") }
-    inputs.property("supabaseUrl", supabaseUrl)
-    inputs.property("supabasePublishableKey", supabasePublishableKey)
-    outputs.file(outputFile)
-    doLast {
-        require(supabaseUrl.isNotBlank() && supabasePublishableKey.isNotBlank()) {
-            "SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY must be configured before packaging Desktop."
-        }
-        val configFile = outputFile.get().asFile
-        configFile.parentFile.mkdirs()
-        Properties().apply {
-            setProperty("url", supabaseUrl)
-            setProperty("publishableKey", supabasePublishableKey)
-        }.store(configFile.outputStream(), "Generated during build")
-    }
+val generateSupabaseConfig by tasks.registering(WriteProperties::class) {
+    destinationFile = generatedSupabaseResources.get().file("quechuabites.properties").asFile
+    property("url", supabaseUrl)
+    property("publishableKey", supabasePublishableKey)
 }
 
 sourceSets.named("main") {
