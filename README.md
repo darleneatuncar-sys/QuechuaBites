@@ -2,7 +2,7 @@
 
 ### 🌿 Learn Chanka Quechua, one word at a time.
 
-QuechuaBites is an offline-first learning app for Chanka Quechua. It combines short audio-based practice, interactive lessons and a word-search game so learners can build vocabulary through small, enjoyable sessions.
+QuechuaBites is an offline-first learning app for Chanka Quechua. It combines short audio-based practice, interactive lessons and a word-search game so people of all ages can build vocabulary through small, enjoyable sessions.
 
 Built for the Kotlin Student Coding Competition.
 
@@ -22,11 +22,11 @@ The app focuses on making the first steps feel simple:
 
 ### Guided learning path
 
-Vocabulary is grouped into categories such as Greetings, Family, Body, Nature, Animals and Food. Learners finish each category before unlocking the next one, while completed categories remain available for practice.
+Vocabulary is grouped into categories such as Greetings, Family, Body, Nature, Animals and Food. Users finish each category before unlocking the next one, while completed categories remain available for practice.
 
 ### Audio practice that works offline
 
-Listen exercises use bundled local PCM WAV files. Learners can hear the Chanka Quechua word first and then identify it, without needing a network connection during study.
+Listen exercises use bundled local PCM WAV files. Users can hear the Chanka Quechua word first and then identify it, without needing a network connection during practice.
 
 ### Varied practice
 
@@ -34,7 +34,7 @@ Lessons mix activities such as choosing the Quechua word, listening and choosing
 
 ### Word Search
 
-The Word Search game asks learners to find four Quechua words. Every board mixes positions and directions: horizontal, vertical, diagonal and backwards. A completed board shows the meanings, XP and an option to play again.
+The Word Search game asks users to find four Quechua words. Every board mixes positions and directions: horizontal, vertical, diagonal and backwards. A completed board shows the meanings, XP and an option to play again.
 
 ### Accounts and progress
 
