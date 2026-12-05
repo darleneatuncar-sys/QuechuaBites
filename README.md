@@ -1,6 +1,6 @@
 # QuechuaBites
 
-### Learn Chanka Quechua, one word at a time.
+### 🌿 Learn Chanka Quechua, one word at a time.
 
 QuechuaBites is an offline-first learning app for Chanka Quechua. It combines short audio-based practice, interactive lessons and a word-search game so learners can build vocabulary through small, enjoyable sessions.
 
@@ -8,7 +8,7 @@ Built for the Kotlin Student Coding Competition.
 
 ## Why QuechuaBites?
 
-Chanka Quechua is part of a living cultural heritage, but finding approachable digital learning materials can be difficult. QuechuaBites turns essential vocabulary into a clear learning path that works on both Android and Windows.
+Chanka Quechua is part of a living cultural heritage, but finding approachable digital learning materials can be difficult. QuechuaBites turns essential vocabulary into a clear learning path that works on Android, Windows, Linux and macOS.
 
 The app focuses on making the first steps feel simple:
 
@@ -18,7 +18,7 @@ The app focuses on making the first steps feel simple:
 - Reinforce words through an interactive Quechua word-search game.
 - Keep an account and learning progress across Android and Desktop.
 
-## Key features
+## ✨ Key features
 
 ### Guided learning path
 
@@ -40,7 +40,7 @@ The Word Search game asks learners to find four Quechua words. Every board mixes
 
 Email sign-in and progress synchronization are powered by Supabase. The app stores only the progress associated with the signed-in user; private server keys are never included in the app or this repository.
 
-## Judge walkthrough
+## 🎮 Judge walkthrough
 
 1. Create an account or sign in.
 2. Open the learning path and start the available category.
@@ -49,18 +49,18 @@ Email sign-in and progress synchronization are powered by Supabase. The app stor
 5. Open **Word Search**, find the four Quechua words in mixed directions and view the completion card.
 6. Close and reopen the app to confirm that the account and learning path are preserved.
 
-## Tech stack
+## 🛠️ Tech stack
 
 | Area | Technology |
 | --- | --- |
 | Language | Kotlin |
 | Shared UI | Compose Multiplatform / Material 3 |
-| Platforms | Android and Desktop (Windows/JVM) |
+| Platforms | Android and Desktop (Windows, Linux and macOS) |
 | Authentication and cloud progress | Supabase Auth and PostgreSQL |
 | Audio | Native Android media playback and JVM Java Sound |
 | Networking | Ktor |
 
-## Project structure
+## 🗂️ Project structure
 
 - `shared/src/commonMain` — shared Compose UI, vocabulary, lesson logic and game logic.
 - `shared/src/androidMain` — Android audio, local profile storage and platform configuration.
@@ -69,7 +69,7 @@ Email sign-in and progress synchronization are powered by Supabase. The app stor
 - `desktopApp` — Windows/Desktop launcher and packaging configuration.
 - `supabase` — database schema and security scripts.
 
-## Run locally
+## 🚀 Run locally
 
 ### Requirements
 
@@ -87,7 +87,7 @@ From PowerShell:
 .\gradlew.bat :androidApp:assembleDebug
 ```
 
-### Desktop / Windows
+### Desktop
 
 From PowerShell, inside the project folder:
 
@@ -97,10 +97,25 @@ From PowerShell, inside the project folder:
 
 > PowerShell requires the leading `.` in `.\gradlew.bat`.
 
-## Security
+### Desktop installers
+
+Compose Desktop packages must be generated on the corresponding operating system:
+
+| Platform | Package | Command |
+| --- | --- | --- |
+| Windows | MSI | `.\gradlew.bat :desktopApp:packageMsi` |
+| Ubuntu / Debian | DEB | `./gradlew :desktopApp:packageDeb` |
+| Fedora / RPM-based Linux | RPM | `./gradlew :desktopApp:packageRpm` |
+| macOS | DMG | `./gradlew :desktopApp:packageDmg` |
+
+### GitHub installer builds
+
+The repository includes a manual GitHub Actions workflow that can build Windows, Ubuntu/Debian, RPM Linux and macOS installers on their native runners. Before running it, add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` as repository Actions secrets. Then open **Actions → Build QuechuaBites installers → Run workflow** and download the generated artifacts.
+
+## 🔒 Security
 
 `local.properties`, signing keys, keystores and original local audio-source files are intentionally excluded from Git. Do not commit secret keys, database service keys or passwords.
 
-## License
+## 📄 License
 
 Copyright © 2026 QuechuaBites contributors. All rights reserved.

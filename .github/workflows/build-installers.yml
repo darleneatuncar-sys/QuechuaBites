@@ -1,0 +1,73 @@
+name: Build QuechuaBites installers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Windows MSI
+            os: windows-latest
+            task: packageMsi
+            path: desktopApp/build/compose/binaries/main/msi/**
+          - label: Ubuntu Debian package
+            os: ubuntu-latest
+            task: packageDeb
+            path: desktopApp/build/compose/binaries/main/deb/**
+          - label: Linux RPM package
+            os: ubuntu-latest
+            task: packageRpm
+            path: desktopApp/build/compose/binaries/main/rpm/**
+          - label: macOS DMG
+            os: macos-latest
+            task: packageDmg
+            path: desktopApp/build/compose/binaries/main/dmg/**
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Configure public Supabase connection on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          "SUPABASE_URL=$env:SUPABASE_URL" | Set-Content local.properties
+          "SUPABASE_PUBLISHABLE_KEY=$env:SUPABASE_PUBLISHABLE_KEY" | Add-Content local.properties
+      - name: Configure public Supabase connection on Unix
+        if: runner.os != 'Windows'
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          printf 'SUPABASE_URL=%s\nSUPABASE_PUBLISHABLE_KEY=%s\n' "$SUPABASE_URL" "$SUPABASE_PUBLISHABLE_KEY" > local.properties
+      - name: Make Gradle executable
+        if: runner.os != 'Windows'
+        run: chmod +x gradlew
+      - name: Build Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\gradlew.bat :desktopApp:${{ matrix.task }}
+      - name: Build Unix installer
+        if: runner.os != 'Windows'
+        shell: bash
+        run: ./gradlew :desktopApp:${{ matrix.task }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: quechuabites-${{ matrix.task }}
+          path: ${{ matrix.path }}
+          if-no-files-found: error
+          retention-days: 30
