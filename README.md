@@ -1,41 +1,43 @@
-# QuechuaBites 🌿
+# QuechuaBites — Learn Chanka Quechua 🌿
 
-### Learn Chanka Quechua, one word at a time.
+QuechuaBites is a **Kotlin Multiplatform** learning app that helps people build Chanka Quechua vocabulary through short lessons, local audio and play.
 
-An offline-first learning app for Chanka Quechua, built for the Kotlin Student Coding Competition.
+> 🏆 Built for the Kotlin Student Coding Competition.
 
-## Try it
+## Motivation
 
-[**Download the contest release**](https://github.com/darleneatuncar-sys/QuechuaBites/releases/latest)
+Chanka Quechua is a living language, but beginner-friendly digital learning materials are limited. QuechuaBites makes the first steps approachable through small, visual and interactive practice sessions.
 
-- 🤖 **Android:** signed APK
-- 🪟 **Windows:** MSI installer
-- 🐧 **Linux / macOS:** Debian, RPM and DMG packages are built by [GitHub Actions](https://github.com/darleneatuncar-sys/QuechuaBites/actions)
+## Features
 
-## What it does
+- **Cross-platform** — Android + Desktop with Kotlin Multiplatform
+- **Offline audio** — 46 bundled Chanka Quechua recordings
+- **Guided learning path** — categories unlock in order and can be practiced again
+- **Varied exercises** — listen and select, choose the Quechua word, and choose the English meaning
+- **Word Search** — Quechua words appear horizontally, vertically, diagonally and backwards
+- **Account progress** — sign-in and learning progress synchronization with Supabase
 
-- 🔊 46 bundled Chanka Quechua audio recordings that work offline
-- 📚 Guided category-based lessons with varied exercises
-- 🧩 Interactive Word Search with horizontal, vertical, diagonal and backwards words
-- ☁️ Sign-in and learning-progress sync with Supabase
-- 📱🖥️ Shared Kotlin Multiplatform interface for Android and Desktop
+## How it works
 
-## Quick walkthrough
+1. Create an account and choose a learning goal.
+2. Complete the available vocabulary category to unlock the next one.
+3. Practice with local audio and short exercises.
+4. Reinforce vocabulary through the Word Search game.
 
-1. Create an account or sign in.
-2. Start the available learning category and complete a lesson.
-3. Try a **Listen** exercise and the **Word Search** game.
-4. Sign out and return to confirm that lesson progress is preserved.
+## Download
 
-## Built with
+[**Download the latest contest release**](https://github.com/darleneatuncar-sys/QuechuaBites/releases/latest)
 
-Kotlin · Compose Multiplatform · Material 3 · Supabase · Ktor
+- **Android:** signed APK
+- **Windows:** MSI installer
+- **Ubuntu/Debian, RPM Linux and macOS:** packages are built on native runners through [GitHub Actions](https://github.com/darleneatuncar-sys/QuechuaBites/actions)
 
-## Run from source
+## Tech stack
 
-```powershell
-.\gradlew.bat :androidApp:assembleDebug
-.\gradlew.bat :desktopApp:run
-```
+**Kotlin Multiplatform** · **Compose Multiplatform** · **Material 3** · **Supabase** · **Ktor**
 
-`local.properties`, signing keys and private server keys are excluded from this repository.
+## Notes
+
+- Lesson audio is bundled inside the app, so listening practice does not need internet.
+- Internet is used only for account sign-in and learning-progress synchronization.
+- `local.properties`, signing keys and private server keys are excluded from the repository.
