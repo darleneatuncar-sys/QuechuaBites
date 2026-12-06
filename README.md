@@ -11,7 +11,7 @@ Built for the Kotlin Student Coding Competition.
 ## 📦 Ready to try
 
 - **Android:** signed APK release, ready to install on Android devices.
-- **Desktop:** Windows MSI, Ubuntu/Debian DEB, Linux RPM and macOS DMG installers are built through GitHub Actions. The current desktop installer release is **1.0.3**.
+- **Desktop:** Windows MSI, Ubuntu/Debian DEB, Linux RPM and macOS DMG installers are built through GitHub Actions. The current desktop installer release is **1.0.4**.
 - **Offline learning:** 46 bundled PCM WAV pronunciations work without an internet connection during lessons.
 
 ## Why QuechuaBites?
@@ -121,7 +121,7 @@ Compose Desktop packages must be generated on the corresponding operating system
 
 The repository includes a manual GitHub Actions workflow that can build Windows, Ubuntu/Debian, RPM Linux and macOS installers on their native runners. Before running it, add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` as repository Actions secrets. Then open **Actions → Build QuechuaBites installers → Run workflow** and download the generated artifacts.
 
-The next workflow run produces the four desktop installers for release **1.0.3**.
+The next workflow run produces the four desktop installers for release **1.0.4**.
 
 ## 🔒 Security
 

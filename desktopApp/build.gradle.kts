@@ -49,7 +49,11 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Rpm)
             packageName = "quechuabites"
-            packageVersion = "1.0.3"
+            packageVersion = "1.0.4"
+            jvmArgs += listOf(
+                "-Dquechuabites.supabase.url=$supabaseUrl",
+                "-Dquechuabites.supabase.publishableKey=$supabasePublishableKey",
+            )
             windows {
                 menu = true
                 menuGroup = "QuechuaBites"
