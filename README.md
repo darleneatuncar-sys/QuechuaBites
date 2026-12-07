@@ -4,10 +4,12 @@ QuechuaBites is a **Kotlin Multiplatform** learning app that helps people build 
 
 > 🏆 Built for the Kotlin Student Coding Competition.
 >
-##DEMO
-##ANDROID and DESKTOP
+## Demo
 
-https://drive.google.com/drive/folders/1VjTOrIAyehslJpJMyBPRcNRfREY5pWnx?usp=drive_link
+🎥 **[Watch the Android and Desktop demos](https://drive.google.com/drive/folders/1VjTOrIAyehslJpJMyBPRcNRfREY5pWnx?usp=drive_link)**
+
+Two short screencasts show account creation, lessons, local audio, progress, and Word Search on both platforms.
+
 ## Motivation
 
 Chanka Quechua is a living language, but beginner-friendly digital learning materials are limited. QuechuaBites makes the first steps approachable through small, visual and interactive practice sessions.
