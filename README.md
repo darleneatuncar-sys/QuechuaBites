@@ -10,6 +10,12 @@ QuechuaBites is a **Kotlin Multiplatform** learning app that helps people build 
 
 Two short screencasts show account creation, lessons, local audio, progress, and Word Search on both platforms.
 
+### Home screens
+
+| Desktop | Android |
+| :--- | :--- |
+| ![QuechuaBites desktop home screen](docs/assets/Screenshot%202026-12-07%20005729.png) | <img src="docs/assets/WhatsApp%20Image%202026-12-07%20at%2000.59.35.jpeg" alt="QuechuaBites Android home screen" width="260"> |
+
 ## Motivation
 
 Chanka Quechua is a living language, but beginner-friendly digital learning materials are limited. QuechuaBites makes the first steps approachable through small, visual and interactive practice sessions.
